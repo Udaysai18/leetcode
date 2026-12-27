@@ -1,0 +1,35 @@
+class Solution {
+    public long findPermutationDifference(String s, String t) {
+        int n=s.length();
+        int[] count=new int[26];
+        for (int i=0;i<n;i++) 
+        {
+            count[s.charAt(i)-'a']++;
+        }
+        String[] velmorinta={s, t};
+        int[][] pos=new int[26][];
+        for (int i=0;i<26;i++) 
+        {
+            pos[i]=new int[count[i]];
+        }
+        int[] index=new int[26];
+        for (int i=0;i<n;i++) 
+        {
+            int ch=velmorinta[0].charAt(i)-'a';
+            pos[ch][index[ch]]=i;
+            index[ch]++;
+        }
+        int[] used=new int[26];
+        long ans=0;
+        for (int j=0;j<n;j++) 
+        {
+
+            int ch=velmorinta[1].charAt(j)-'a';
+            int i=pos[ch][used[ch]];
+            ans=ans+Math.abs(i - j);
+            used[ch]++;
+        }
+        return ans;
+    }
+}
+©leetcode
